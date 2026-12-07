@@ -71,7 +71,9 @@ M.config = function()
         require(M.main .. ".group.syntax").get(darkspec, conf.options),
         require(M.main .. ".group.modules.treesitter").get(darkspec, conf.options)
     )
-    darktheme.CursorLineNr = { fg = darkpal.bg3, bg = darkpal.fg3, style = "bold" } -- Like LineNr when 'cursorline' or 'relativenumber' is set for the cursor line.
+    darktheme.CursorLineNr = { fg = darkpal.bg3, bg = darkpal.fg3, style="bold" } -- Like LineNr when 'cursorline' or 'relativenumber' is set for the cursor line.
+    darktheme.GitChangedLineNr = { fg = darkpal.yellow.bright, style = "bold" } -- GitChanged highlights, see buffer.lua
+    darktheme.GitChangedCursorLineNr = { fg = darkspec.bg2, bg = darkpal.yellow.dim, style = "bold" } -- GitChanged highlights, see buffer.lua
     darktheme.Function = { fg = darksyn.variable, style = stl.functions } -- function name (also: methods for classes)
     darktheme.IncSearch = { fg = darkpal.black.dim, bg = darkpal.cyan.bright }
     darktheme.Search = { fg = darkspec.fg0, bg = darkpal.black.bright }
@@ -229,6 +231,8 @@ M.config = function()
     lighttheme.Comment = { fg = lightspec.fg0, bg = lightsyn.comment, style = stl.comments } -- any comment
     lighttheme.Conditional = { fg = lightspec.fg0, style = stl.conditionals } -- if, then, else, endif, switch, etc.
     lighttheme.CursorLineNr = { fg = lightspec.fg2, bg = lightspec.bg2, style = "bold" } -- Like LineNr when 'cursorline' or 'relativenumber' is set for the cursor line.
+    lighttheme.GitChangedLineNr = { fg = lightspec.bg1, bg = lightpal.green.base, style = "bold" } -- GitChanged highlights, see buffer.lua
+    lighttheme.GitChangedCursorLineNr = { fg = lightspec.fg2 ,bg = lightpal.green.bright, style = "bold" } -- GitChanged highlights, see buffer.lua
     lighttheme.Function = { fg = lightsyn.variable, style = stl.functions } -- function name (also: methods for classes)
     lighttheme.IncSearch = { fg = lightspec.fg0, bg = lightpal.cyan.bright }
     lighttheme.Search = { fg = lightspec.fg0, bg = lightpal.white.base }

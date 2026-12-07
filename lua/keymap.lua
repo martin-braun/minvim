@@ -298,6 +298,11 @@ if wnd.is_terminal() then
         desc = "Open Git Tree"
     })
 
+    -- navigate git changes
+    vim.keymap.set('n', "<leader>gc", "<CMD>GitChanges<CR>", {
+        desc = "Navigate Git changes"
+    })
+
     -- open lazy
     vim.keymap.set('n', "<leader>l", "<CMD>Lazy<CR>", {
         desc = "Open Lazy"

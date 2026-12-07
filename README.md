@@ -33,7 +33,8 @@ you.
   improved defaults such as a sane dynamic layout strategy and a consistent
   result ordering, `<Space>b` to navigate buffers, `<Space>e` to find files and
   `<C-7>` to live grep
-- Smart syntax highlighting and indenting using Treesitter
+- Smart syntax highlighting and indenting using Treesitter; also showing changed
+  lines with colored line numbers using `git`
 - Fully automated Treesitter parser management that needs zero human
   intervention using `arborist.nvim`; except for the most basic parsers that
   will install during first launch, all necessary parsers will install as you
@@ -91,6 +92,7 @@ configuration for your personal needs.
 Ensure you have:
 
 - NeoVim (`nvim`)
+- Git (`git`) used by `GitChanges`
 - Treesitter (`tree-sitter`) used with `arborist.nvim`
 - tree (`tree`) used by `GitTree`
 - ripgrep (`rg`) used by `telescope.nvim`
@@ -146,9 +148,9 @@ alias vim='{ f() { command -v nvim >/dev/null 2>&1 && { export NVIM_APPNAME="nvi
 
 ### Finalize
 
-Restart your terminal and launch `vim` (your custom alias) to launch
-`nvim +"sil! so Session.vim"` which sources a local session if it exists. From
-there, simply **f**ind your **k**eymaps via `<Ctrl-P>` or `<Space>fk` or explore
+Restart your terminal and launch `vim` (your custom alias) to launch `nvim
++"sil! so Session.vim"` which sources a local session if it exists. From there,
+simply **f**ind your **k**eymaps via `<Ctrl-P>` or `<Space>fk` or explore
 [keymaps.lua](./lua/keymap.lua) and
 [telescope_maps.lua](./lua/maps/telescope_maps.lua)
 
@@ -272,3 +274,10 @@ applied. **If you save all buffers all changes will be applied.**
   again
 - To undo everything, just `ZQ` and restart `vim` which will reload your
   previous session before starting the entire operation
+
+### How to navigate through all changed hunks (git)?
+
+In case you work with agents that cannot commit themselves (in case you want to
+review before commit). You can quickly explore all working changes via
+`:GitChanges` (which will also include unsaved buffers). You can then browse all
+hunks in a quickfix list similarly to `:Grep` results (see above).
